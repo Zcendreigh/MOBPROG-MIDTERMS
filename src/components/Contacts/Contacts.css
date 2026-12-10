@@ -1,0 +1,68 @@
+.contacts__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.contacts__card,
+.contacts__card:link,
+.contacts__card:visited {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  background: var(--white);
+  color: var(--black);
+  text-decoration: none;
+  transition: background 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+}
+
+a.contacts__card:hover {
+  background: var(--black);
+  color: var(--white);
+  transform: translateY(-3px);
+}
+
+a.contacts__card:active {
+  transform: translateY(0);
+}
+
+.contacts__icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: var(--black);
+  color: var(--white);
+  font-size: 1.2rem;
+  transition: background 300ms var(--ease), color 300ms var(--ease);
+}
+
+a.contacts__card:hover .contacts__icon {
+  background: var(--white);
+  color: var(--black);
+}
+
+.contacts__text {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.contacts__label {
+  font-weight: 700;
+}
+
+.contacts__value {
+  overflow-wrap: anywhere;
+  font-size: 0.95rem;
+  opacity: 0.8;
+}

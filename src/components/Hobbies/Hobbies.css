@@ -1,0 +1,40 @@
+.hobbies__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 1.5rem;
+}
+
+.hobbies__card {
+  padding: 1.5rem;
+  border: 1px solid var(--gray-300);
+  border-radius: var(--radius);
+  background: var(--white);
+}
+
+.hobbies__card.reveal--visible:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgba(0, 0, 0, 0.08);
+}
+
+.hobbies__heading {
+  margin: 0 0 1rem;
+  font-size: 1.05rem;
+}
+
+.hobbies__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.hobbies__chip {
+  padding: 0.2rem 0.85rem;
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
