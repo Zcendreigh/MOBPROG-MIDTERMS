@@ -1,0 +1,87 @@
+.about {
+  display: flex;
+  align-items: center;
+  min-height: 100vh;
+  padding: 4rem 2rem;
+  background: var(--white);
+}
+
+.about__inner {
+  display: flex;
+  align-items: center;
+  gap: 3.5rem;
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.about__photo-wrap {
+  flex-shrink: 0;
+}
+
+/* The circle picture */
+.about__photo {
+  display: block;
+  width: 260px;
+  height: 260px;
+  border: 6px solid var(--black);
+  border-radius: 50%;
+  box-shadow: 0 0 0 10px var(--gray-100);
+  object-fit: cover;
+  transition: transform 300ms var(--ease);
+}
+
+.about__photo:hover {
+  transform: scale(1.04);
+}
+
+.about__eyebrow {
+  margin: 0 0 0.4rem;
+  color: var(--gray-500);
+  font-size: 0.9rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+}
+
+.about__name {
+  margin: 0 0 0.5rem;
+  font-size: clamp(2rem, 5vw, 3.25rem);
+}
+
+.about__role {
+  margin: 0 0 1.25rem;
+  color: var(--gray-700);
+  font-weight: 500;
+}
+
+.about__bio {
+  max-width: 55ch;
+  margin: 0 0 1rem;
+  color: var(--gray-700);
+}
+
+.about .btn {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 767px) {
+  .about {
+    min-height: auto;
+    padding: 3rem 1.25rem 2.5rem;
+  }
+
+  .about__inner {
+    flex-direction: column;
+    gap: 2rem;
+    text-align: center;
+  }
+
+  .about__photo {
+    width: 180px;
+    height: 180px;
+  }
+
+  .about__bio {
+    margin-left: auto;
+    margin-right: auto;
+  }
+}

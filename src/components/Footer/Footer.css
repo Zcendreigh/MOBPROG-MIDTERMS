@@ -1,0 +1,47 @@
+.footer {
+  padding: 3rem 2rem;
+  background: var(--black);
+  color: var(--gray-300);
+}
+
+.footer__inner {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+.footer__title {
+  margin: 0 0 1rem;
+  color: var(--white);
+  font-size: 1.2rem;
+}
+
+.footer__list {
+  margin: 0 0 2rem;
+  padding-left: 1.2rem;
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
+.footer a:link,
+.footer a:visited {
+  color: var(--white);
+}
+
+.footer a:hover {
+  color: var(--gray-500);
+}
+
+.footer__copy {
+  margin: 0;
+  padding-top: 1rem;
+  border-top: 1px solid var(--gray-700);
+  color: var(--gray-300);
+  font-size: 0.9rem;
+}
+
+@media (max-width: 767px) {
+  .footer {
+    /* extra space so the bottom navigation bar does not cover the text */
+    padding: 2.5rem 1.25rem calc(var(--bar-height) + 2rem);
+  }
+}

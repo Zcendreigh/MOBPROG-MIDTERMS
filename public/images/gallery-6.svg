@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" role="img" aria-label="Gallery placeholder 6">
+  <rect width="600" height="600" fill="#d4d4d4"/>
+  <rect x="150" y="190" width="300" height="220" rx="16" fill="#8a8a8a"/>
+  <circle cx="240" cy="260" r="28" fill="#f5f5f5"/>
+  <path d="M150 410l110-100 80 70 50-40 60 70z" fill="#5c5c5c"/>
+  <text x="300" y="480" text-anchor="middle" font-family="sans-serif" font-size="28" fill="#262626">Photo 6</text>
+</svg>

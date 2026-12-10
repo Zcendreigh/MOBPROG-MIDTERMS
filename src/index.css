@@ -1,0 +1,146 @@
+/* ============================================================
+   GLOBAL STYLES: colors, fonts, base rules (black / gray / white)
+   ============================================================ */
+
+:root {
+  /* Color scheme */
+  --black: #0a0a0a;
+  --gray-900: #171717;
+  --gray-700: #404040;
+  --gray-500: #737373;
+  --gray-300: #d4d4d4;
+  --gray-100: #f5f5f5;
+  --white: #ffffff;
+
+  /* Fonts (change these two lines to change fonts site-wide) */
+  --font-body: 'League Spartan', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --font-heading: 'Montserrat', 'League Spartan', system-ui, sans-serif;
+
+  /* Layout */
+  --rail-width: 72px;
+  --bar-height: 60px;
+  --radius: 12px;
+  --ease: cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.1rem;
+  line-height: 1.7;
+  color: var(--black);
+  background: var(--white);
+  -webkit-font-smoothing: antialiased;
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.2;
+}
+
+img {
+  max-width: 100%;
+}
+
+/* Links: normal, visited, hover, active */
+a:link {
+  color: var(--black);
+}
+a:visited {
+  color: var(--gray-700);
+}
+a:hover {
+  color: var(--gray-500);
+}
+a:active {
+  color: var(--black);
+}
+
+:focus-visible {
+  outline: 3px solid var(--gray-500);
+  outline-offset: 3px;
+}
+
+/* Page layout: leaves room for the sidebar on desktop */
+.layout {
+  margin-left: var(--rail-width);
+}
+
+/* Skip link (accessibility) */
+.skip-link {
+  position: absolute;
+  left: 0.5rem;
+  top: -4rem;
+  z-index: 100;
+  padding: 0.5rem 1rem;
+  background: var(--black);
+  border-radius: 6px;
+}
+.skip-link:link,
+.skip-link:visited {
+  color: var(--white);
+}
+.skip-link:focus {
+  top: 0.5rem;
+}
+
+/* Reusable button */
+.btn,
+.btn:link,
+.btn:visited {
+  display: inline-block;
+  padding: 0.65rem 1.6rem;
+  border: 2px solid var(--black);
+  border-radius: 999px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 1rem;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+}
+.btn:hover {
+  background: var(--white);
+  color: var(--black);
+  transform: translateY(-2px);
+}
+.btn:active {
+  transform: translateY(0);
+}
+
+/* Mobile: sidebar becomes a bottom bar, so remove the left margin */
+@media (max-width: 767px) {
+  body {
+    font-size: 1.05rem;
+  }
+  .layout {
+    margin-left: 0;
+  }
+}
+
+/* Respect users who prefer less motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}

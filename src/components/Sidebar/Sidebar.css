@@ -1,0 +1,109 @@
+/* Desktop: vertical icon rail on the left */
+.sidebar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 50;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rail-width);
+  height: 100vh;
+  background: var(--black);
+}
+
+.sidebar__list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.sidebar__link,
+.sidebar__link:visited {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  color: #a3a3a3;
+  font-size: 1.35rem;
+  text-decoration: none;
+  transition: background 300ms var(--ease), color 300ms var(--ease), transform 300ms var(--ease);
+}
+
+.sidebar__link:hover,
+.sidebar__link:focus-visible {
+  background: var(--gray-900);
+  color: var(--white);
+  transform: scale(1.1);
+}
+
+.sidebar__link.is-active,
+.sidebar__link.is-active:visited {
+  background: var(--white);
+  color: var(--black);
+}
+
+.sidebar__link:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 2px;
+}
+
+/* Label that appears next to the icon on hover (desktop only) */
+.sidebar__tooltip {
+  position: absolute;
+  left: calc(100% + 14px);
+  padding: 0.25rem 0.75rem;
+  border-radius: 6px;
+  background: var(--black);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 0.9rem;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateX(-6px);
+  transition: opacity 300ms var(--ease), transform 300ms var(--ease);
+}
+
+.sidebar__link:hover .sidebar__tooltip,
+.sidebar__link:focus-visible .sidebar__tooltip {
+  opacity: 1;
+  transform: translateX(0);
+}
+
+/* Mobile: horizontal bar at the bottom of the screen */
+@media (max-width: 767px) {
+  .sidebar {
+    top: auto;
+    bottom: 0;
+    width: 100%;
+    height: var(--bar-height);
+    padding-bottom: env(safe-area-inset-bottom);
+    border-top: 1px solid var(--gray-900);
+  }
+
+  .sidebar__list {
+    flex-direction: row;
+    justify-content: space-around;
+    gap: 0;
+    width: 100%;
+    padding: 0 0.25rem;
+  }
+
+  .sidebar__link,
+  .sidebar__link:visited {
+    width: 42px;
+    height: 42px;
+    font-size: 1.25rem;
+  }
+
+  .sidebar__tooltip {
+    display: none;
+  }
+}
